@@ -1,6 +1,7 @@
 # 错题分析 · MistakeAnalyzer
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Android CI](https://github.com/lingni-2025/MistakeAnalyzer/actions/workflows/android.yml/badge.svg)](https://github.com/lingni-2025/MistakeAnalyzer/actions/workflows/android.yml)
 [![Platform](https://img.shields.io/badge/Android-8.0%2B%20(API%2026)-3DDC84.svg)](https://developer.android.com)
 [![Kotlin](https://img.shields.io/badge/Kotlin-2.x-7F52FF.svg)](https://kotlinlang.org)
 [![Jetpack Compose](https://img.shields.io/badge/Jetpack%20Compose-Material%203-4285F4.svg)](https://developer.android.com/jetpack/compose)
