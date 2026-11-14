@@ -19,8 +19,25 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: 安装 Android SDK
-        uses: android-actions/setup-android@v3
+      - name: 缓存 Gradle
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ runner.os }}-${{ hashFiles('**/*.gradle.kts', 'gradle/libs.versions.toml', 'gradle/wrapper/gradle-wrapper.properties') }}
+          restore-keys: gradle-${{ runner.os }}-
+
+      # GitHub 的 ubuntu 镜像已预装 Android SDK（ANDROID_HOME 已设置、许可已接受），
+      # 不再使用 android-actions/setup-android：
+      # 它内部会执行 `sdkmanager tools`，而该旧包已从 SDK 仓库移除，会导致整个 job 失败。
+      # 这里只做一次"尽力而为"的平台补装，失败也不阻断，交给 AGP 自动下载。
+      - name: 补装 SDK 平台（尽力而为）
+        run: |
+          set +e
+          sdkmanager --list 2>/dev/null | grep -E "platforms;android-3[0-9]" | head -5
+          sdkmanager "platforms;android-37" "build-tools;36.0.0" > /tmp/sdk.log 2>&1 || true
+          tail -5 /tmp/sdk.log || true
 
       - name: 赋予 gradlew 执行权限
         run: chmod +x ./gradlew
@@ -39,6 +56,7 @@ jobs:
           path: app/build/reports/tests/
 
       - name: 上传 APK
+        if: success()
         uses: actions/upload-artifact@v4
         with:
           name: app-debug
