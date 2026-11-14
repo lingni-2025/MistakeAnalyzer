@@ -22,6 +22,13 @@
 | :------------------: | :--------------------: | :--: |
 | ![插图](docs/screenshots/05-detail-figures.png) | ![录入](docs/screenshots/06-edit.png) | ![关于](docs/screenshots/07-about.png) |
 
+## 下载
+
+预编译 APK 见 **[Releases](https://github.com/lingni-2025/MistakeAnalyzer/releases/latest)**：
+`MistakeAnalyzer-4.1-debug.apk`（约 90MB，Debug 签名，arm64-v8a + x86_64）。
+
+安装前需在系统设置里允许「安装未知来源应用」。也可以克隆后自行构建，见下方「构建」。
+
 ## 功能
 
 | 模块 | 说明 |
