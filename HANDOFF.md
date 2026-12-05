@@ -15,7 +15,10 @@
 | 源码仓库 | https://github.com/lingni-2025/MistakeAnalyzer | 公开，MIT，`main` 分支 |
 | Release | https://github.com/lingni-2025/MistakeAnalyzer/releases/tag/v4.1 | 附可安装 APK |
 | APK 直链 | `releases/download/v4.1/MistakeAnalyzer-4.1-debug.apk` | 90.24 MB，Debug 签名 |
-| 本地 APK | 见随包附带的 `错题分析-4.1.apk`（如有） | 与仓库源码 hash 一致 |
+| 交接压缩包 | `错题分析-交接包-v4.1.zip`（约 31 MB） | 完整源码 + `.git` 历史，**不含 APK** |
+
+> 压缩包内已排除 `build/`、`.gradle/`、`.kotlin/`、`local.properties`（构建缓存与本机 SDK 路径），
+> 解压后可直接构建。APK 体积 90 MB，未放进压缩包，需要时从上面的 Release 链接下载。
 
 ## 已验证的事实（不是"应该可以"）
 
