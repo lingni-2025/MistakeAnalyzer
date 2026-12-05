@@ -61,10 +61,14 @@
 ## 接手三步
 
 ```bash
-git clone https://github.com/lingni-2025/MistakeAnalyzer.git
+git clone https://github.com/lingni-2025/MistakeAnalyzer.git   # 或解压 错题分析-交接包-v4.1.zip
 cd MistakeAnalyzer
 ./gradlew :app:testDebugUnitTest        # 先确认基线是绿的（应 160 passed）
 ```
+
+> **路径要求**：Windows 上必须放在**纯 ASCII 路径**（如 `D:\work\MistakeAnalyzer`）。
+> 放在中文目录会导致 AGP 直接报 `Your project path contains non-ASCII characters` 并拒绝构建。
+> 用交接包验证过：解压到 ASCII 路径后测试 160 全过，构建出的 APK 与已发布包 **hash 完全一致**。
 
 然后从 `CLAUDE.md` 的「已知问题」里挑一条开工。改动完成后的自检清单也写在那份文件末尾。
 

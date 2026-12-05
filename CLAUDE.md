@@ -21,6 +21,9 @@ Android 错题本应用（`com.mistake.analyzer`），Kotlin + Jetpack Compose�
 Windows 用 `gradlew.bat`。环境要求：**JDK 17**、Android SDK 需有 **platform 37**、Gradle 用仓库自带 wrapper（9.6.0）。
 首次构建需联网拉依赖；识别模型已提交在 `app/src/main/assets/ocr/`，无需额外下载。
 
+> **Windows 上项目路径必须是纯 ASCII**。放在含中文的目录（如 `D:\项目\...`）时，AGP 会直接拒绝构建：
+> `Your project path contains non-ASCII characters`。解压/克隆时请选 `D:\work\MistakeAnalyzer` 这类路径。
+
 ## 架构地图（按需读文件，不要全量读）
 
 | 路径 | 职责 |
